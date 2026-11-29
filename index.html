@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БЛЕСК DETAILING - Премиальный уход за авто</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">b</div>
+                <div class="logo-text">БЛЕСК <span>DETAILING</span></div>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html" class="active">Главная</a>
+                <div class="dropdown">
+                    <a href="uslugi.html" class="dropbtn">Услуги ▾</a>
+                    <div class="dropdown-content">
+                        <a href="uslugi.html#mini">Мини</a>
+                        <a href="uslugi.html#sedan">Седан</a>
+                        <a href="uslugi.html#jeep_crossover">Джип / Кроссовер</a>
+                        <a href="uslugi.html#minivan">Минивэн</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="uslugi.html#extra">Доп. услуги</a>
+                    </div>
+                </div>
+                <a href="onas.html">О нас</a>
+                <a href="comanda.html">Команда</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#contact-form" class="btn-text">Записаться <span class="arrow">→</span></a>
+                <button class="user-btn" aria-label="Войти">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+                <button class="burger-menu" id="burger-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Мобильное меню -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="index.html">Главная</a>
+            
+            <!-- Аккордеон для услуг -->
+            <div class="mobile-nav-dropdown">
+                <a href="#" class="mobile-nav-toggle" id="mobile-uslugi-toggle">Услуги <span>▾</span></a>
+                <div class="mobile-submenu" id="mobile-uslugi-submenu">
+                    <a href="uslugi.html#mini">Мини</a>
+                    <a href="uslugi.html#sedan">Седан</a>
+                    <a href="uslugi.html#jeep_crossover">Джип / Кроссовер</a>
+                    <a href="uslugi.html#minivan">Минивэн</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="uslugi.html#extra">Доп. услуги</a>
+                </div>
+            </div>
+
+            <a href="onas.html">О нас</a>
+            <a href="comanda.html">Команда</a>
+            <a href="#contact-form" class="btn-gold" style="margin-top: 20px;">Записаться</a>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <!-- ВАЖНО: Файл картинки должен лежать в папке img и называться hero-bg -->
+    <section class="hero" style="background-image: url('img/hero-bg.png');">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="subtitle">
+                <span class="line"></span> ПРЕМИАЛЬНЫЙ УХОД ЗА АВТОМОБИЛЕМ
+            </div>
+            <h1 class="hero-title">
+                ВОЗВРАЩАЕМ<br>
+                <span class="gold-text italic">БЕЗУПРЕЧНОСТЬ</span>
+            </h1>
+            <p class="hero-desc">Профессиональный детейлинг, который сохраняет ценность автомобиля и заставляет влюбиться в него заново.</p>
+            <div class="hero-buttons">
+                <a href="#contact-form" class="btn-gold">Рассчитать стоимость <span class="arrow">→</span></a>
+                <a href="uslugi.html" class="btn-outline">Смотреть услуги <span class="circle-arrow">›</span></a>
+            </div>
+            <div class="hero-footer">
+                <span class="scroll-down">ЛИСТАЙТЕ НИЖЕ <span>↓</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- РЕКЛАМНЫЙ БАННЕР (КАРУСЕЛЬ) -->
+    <section class="promo-banner">
+        <div class="container promo-carousel-container">
+            <div class="promo-carousel" id="promo-carousel">
+                <div class="promo-slide active">
+                    <div class="promo-left">
+                        <p class="promo-subtitle">БЛЕСК В СОЦСЕТЯХ</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon">max</a>
+                        </div>
+                    </div>
+                    <div class="promo-right">
+                        <h2>Подписывайтесь<br>на нас в MAX</h2>
+                        <p>Процессы, результаты и специальные предложения для подписчиков.</p>
+                        <a href="#" class="btn-text gold-text">Перейти в канал <span class="arrow">→</span></a>
+                    </div>
+                </div>
+                <div class="promo-slide">
+                    <div class="promo-left">
+                        <p class="promo-subtitle">БЛЕСК В СОЦСЕТЯХ</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon">VK</a>
+                        </div>
+                    </div>
+                    <div class="promo-right">
+                        <h2>Наша группа ВКонтакте</h2>
+                        <p>Скидка <strong>20%</strong> новым клиентам при записи через сообщество!</p>
+                        <a href="#" class="btn-text gold-text">Перейти в группу <span class="arrow">→</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="promo-controls">
+                <button class="promo-arrow" id="promo-prev">‹</button>
+                <div class="promo-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                </div>
+                <button class="promo-arrow" id="promo-next">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАРУСЕЛЬ ТИПОВ КУЗОВА -->
+    <section class="body-types">
+        <div class="container">
+            <div class="section-header">
+                <h2>ВЫБЕРИТЕ<br><span class="gold-text italic">ТИП КУЗОВА</span></h2>
+                <p>Мы рассчитали комплексы с учётом размера кузова, объёма салона и времени на безупречную проработку деталей.</p>
+            </div>
+
+            <!-- Десктопные вкладки -->
+            <div class="tabs desktop-tabs">
+                <button class="tab-btn" data-type="mini">Мини</button>
+                <button class="tab-btn active" data-type="sedan">Седан</button>
+                <button class="tab-btn" data-type="jeep_crossover">Джип / Кроссовер</button>
+                <button class="tab-btn" data-type="minivan">Минивэн</button>
+            </div>
+
+            <!-- Мобильный кастомный выпадающий список -->
+            <div class="mobile-car-select-wrapper">
+                <div class="mobile-car-select" id="mobile-select-trigger">
+                    <div class="select-title">
+                        <label>КЛАСС</label>
+                        <span id="mobile-selected-text">Седан</span>
+                    </div>
+                    <span class="arrow">‹</span>
+                </div>
+                
+                <!-- Само выпадающее окно -->
+                <div class="mobile-select-menu" id="mobile-select-menu">
+                    <div class="mobile-select-header">
+                        <span>КЛАСС <strong id="mobile-menu-active-text">Седан</strong></span>
+                        <button id="mobile-select-close">×</button>
+                    </div>
+                    <ul class="mobile-select-options">
+                        <li data-value="mini">Мини</li>
+                        <li data-value="sedan" class="active">Седан <span class="check">✓</span></li>
+                        <li data-value="jeep_crossover">Джип / Кроссовер</li>
+                        <li data-value="minivan">Минивэн</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel-image">
+                    <img id="car-img" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=2070&auto=format&fit=crop" alt="Автомобиль">
+                    <div class="category-badge" id="car-category">КАТЕГОРИЯ 02 / 04</div>
+                </div>
+                <div class="carousel-info">
+                    <p class="info-tag gold-text">КОМПЛЕКСНЫЙ УХОД</p>
+                    <h3 id="car-title">Бизнес-седан</h3>
+                    <p class="info-desc" id="car-desc">Комплексный уход и восстановление глубокого глянца.</p>
+                    
+                    <div class="price-block">
+                        <p class="price-label">СТОИМОСТЬ КОМПЛЕКСА</p>
+                        <p class="price-value" id="car-price">от 11 900 ₽</p>
+                    </div>
+
+                    <a href="uslugi.html" class="catalog-link">Каталог услуг для этого авто <span class="arrow">→</span></a>
+
+                    <!-- Навигация для десктопа -->
+                    <div class="carousel-nav desktop-nav">
+                        <button id="prev-btn" class="nav-arrow">‹</button>
+                        <button id="next-btn" class="nav-arrow">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- НАША КОМАНДА -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header team-header">
+                <h2>НАША <span class="gold-text italic">КОМАНДА</span></h2>
+                <p>Каждый мастер специализируется на своём направлении и регулярно подтверждает квалификацию.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop" alt="Алексей">
+                    <div class="team-info">
+                        <p class="role gold-text">ОСНОВАТЕЛЬ / ЭКСПЕРТ</p>
+                        <h4>Алексей Воронцов</h4>
+                        <p class="exp">12 лет в детейлинге</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" alt="Михаил">
+                    <div class="team-info">
+                        <p class="role gold-text">МАСТЕР ПО КУЗОВУ</p>
+                        <h4>Михаил Орлов</h4>
+                        <p class="exp">7 лет опыта</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop" alt="Анна">
+                    <div class="team-info">
+                        <p class="role gold-text">СПЕЦИАЛИСТ ПО САЛОНУ</p>
+                        <h4>Анна Белова</h4>
+                        <p class="exp">5 лет опыта</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="advantages">
+        <div class="container advantages-inner">
+            <div class="adv-left">
+                <div class="subtitle"><span class="line"></span> ПОЧЕМУ БЛЕСК</div>
+                <h2>ЗА НАС<br>ГОВОРИТ<br><span class="gold-text italic">РЕЗУЛЬТАТ</span></h2>
+                <div class="rating">
+                    <span class="score">4.9</span>
+                    <p>рейтинг студии<br>на основе 300+ отзывов</p>
+                </div>
+            </div>
+            <div class="adv-right">
+                <div class="adv-card">
+                    <span class="num">01</span>
+                    <h4>Отвечаем за результат</h4>
+                    <p>Фиксируем состояние авто до начала работ и даем гарантию на защитные покрытия.</p>
+                </div>
+                <div class="adv-card">
+                    <span class="num">02</span>
+                    <h4>Премиальные составы</h4>
+                    <p>Работаем только с сертифицированной химией и материалами мировых брендов.</p>
+                </div>
+                <div class="adv-card">
+                    <span class="num">03</span>
+                    <h4>Честная смета</h4>
+                    <p>Цена согласовывается заранее и не меняется без вашего подтверждения.</p>
+                </div>
+                <div class="adv-card">
+                    <span class="num">04</span>
+                    <h4>Всегда на связи</h4>
+                    <p>Отправляем фотоотчёт по этапам и бережно храним автомобиль в закрытом боксе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА ЗАЯВКИ -->
+    <section class="contact-section" id="contact-form">
+        <div class="container contact-inner">
+            <div class="contact-text">
+                <p class="subtitle">ПЕРСОНАЛЬНАЯ КОНСУЛЬТАЦИЯ</p>
+                <h2>ПОДБЕРЁМ<br>УХОД<br>ДЛЯ ВАШЕГО<br>АВТО</h2>
+                <p class="contact-desc">Оставьте контакты — администратор перезвонит, уточнит задачу и предложит подходящий комплекс без навязывания лишних услуг.</p>
+            </div>
+            <div class="contact-form-wrapper">
+                <form action="#" class="dark-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ВАШЕ ИМЯ</label>
+                            <input type="text" placeholder="Как к вам обращаться?">
+                        </div>
+                        <div class="form-group">
+                            <label>ТЕЛЕФОН</label>
+                            <input type="tel" placeholder="+7 (___) ___-__-__">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>АВТОМОБИЛЬ</label>
+                            <input type="text" placeholder="Марка и модель">
+                        </div>
+                        <div class="form-group">
+                            <label>ЧТО ВАС ИНТЕРЕСУЕТ?</label>
+                            <select>
+                                <option value="">Выберите услугу</option>
+                                <option value="complex">Комплексный уход</option>
+                                <option value="polish">Полировка</option>
+                                <option value="ceramic">Керамика</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-submit">
+                        <button type="submit" class="btn-gold">Отправить заявку <span class="arrow">→</span></button>
+                        <p class="privacy">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">b</div>
+                    <div class="logo-text">БЛЕСК <span>DETAILING</span></div>
+                </a>
+                <p class="footer-desc">Премиальная студия ухода за автомобилями.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-label">КОНТАКТЫ</p>
+                <a href="tel:+74950000000" class="footer-phone">+7 (495) 000-00-00</a>
+                <p class="footer-address">Москва, ул. Автомобильная, 12</p>
+            </div>
+            <div class="footer-col right">
+                <p class="footer-label">РАБОТАЕМ ЕЖЕДНЕВНО</p>
+                <p class="footer-time">09:00 — 21:00</p>
+                <div class="footer-socials">
+                    <a href="#">VK</a>
+                    <a href="#">max</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase init (инлайн) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyClCZAw4AryJJx279H2SBwgmBy7y9qNuZ0",
+            authDomain: "probnik-deteil.firebaseapp.com",
+            projectId: "probnik-deteil",
+            storageBucket: "probnik-deteil.firebasestorage.app",
+            messagingSenderId: "795103423919",
+            appId: "1:795103423919:web:7fbbe996ee4eb81eb9135a",
+            measurementId: "G-R0YMSYFYJT"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        window.auth = getAuth(app); // Глобальная переменная
+        window.firebaseReady = true;
+        console.log('✅ Firebase готов');
+    </script>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

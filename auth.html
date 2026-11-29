@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация - БЛЕСК DETAILING</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+    
+    <!-- Фоновая сетка -->
+    <div class="auth-bg-grid"></div>
+
+    <div class="auth-container">
+        <!-- Кнопка возврата на главную -->
+        <a href="index.html" class="auth-back-btn" title="Вернуться на главную">×</a>
+        
+        <a href="index.html" class="auth-logo">
+            <div class="logo-icon">b</div>
+            <div class="logo-text">БЛЕСК <span>DETAILING</span></div>
+        </a>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" type="button">Войти</button>
+            <button class="auth-tab" id="tab-register" type="button">Создать аккаунт</button>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+            <!-- Поле Имя (появляется только при регистрации) -->
+            <div class="form-group auth-name-group" id="name-group" style="display: none;">
+                <label>ВАШЕ ИМЯ</label>
+                <input type="text" id="auth-name" placeholder="Как к вам обращаться?">
+            </div>
+
+            <div class="form-group">
+                <label>EMAIL</label>
+                <input type="email" id="auth-email" placeholder="mail@example.ru" required>
+            </div>
+
+            <div class="form-group">
+                <label>ПАРОЛЬ</label>
+                <input type="password" id="auth-password" placeholder="Не менее 8 символов" required minlength="8">
+            </div>
+
+            <button type="submit" class="btn-gold auth-submit" id="auth-submit-btn">Войти в аккаунт <span class="arrow">→</span></button>
+            
+            <p class="privacy-text">Продолжая, вы соглашаетесь с политикой обработки персональных данных.</p>
+        </form>
+    </div>
+
+        <!-- Скрипт Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+        // ТВОЙ КОНФИГ (ДЕТЕЙЛИНГ)
+        const firebaseConfig = {
+            apiKey: "AIzaSyClCZAw4AryJJx279H2SBwgmBy7y9qNuZ0",
+            authDomain: "probnik-deteil.firebaseapp.com",
+            projectId: "probnik-deteil",
+            storageBucket: "probnik-deteil.firebasestorage.app",
+            messagingSenderId: "795103423919",
+            appId: "1:795103423919:web:7fbbe996ee4eb81eb9135a",
+            measurementId: "G-R0YMSYFYJT"
+        };
+
+        // ИНИЦИАЛИЗАЦИЯ (Как в проекте с играми)
+        const app = initializeApp(firebaseConfig);
+        window.auth = getAuth(app); // Сохраняем в window
+        const auth = window.auth;
+
+        // --- ЛОГИКА АВТОРИЗАЦИИ ---
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const nameGroup = document.getElementById('name-group');
+        const form = document.getElementById('auth-form');
+        const submitBtn = document.getElementById('auth-submit-btn');
+        
+        const errorMsg = document.createElement('p');
+        errorMsg.style.color = '#ff4d4d';
+        errorMsg.style.fontSize = '13px';
+        errorMsg.style.marginTop = '15px';
+        errorMsg.style.textAlign = 'center';
+        errorMsg.style.fontWeight = '700';
+        form.appendChild(errorMsg);
+
+        let isLoginMode = true;
+
+        tabLogin.addEventListener('click', () => {
+            isLoginMode = true;
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            nameGroup.style.display = 'none';
+            submitBtn.innerHTML = 'Войти в аккаунт <span class="arrow">→</span>';
+            errorMsg.textContent = '';
+        });
+
+        tabRegister.addEventListener('click', () => {
+            isLoginMode = false;
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            nameGroup.style.display = 'flex';
+            submitBtn.innerHTML = 'Создать аккаунт <span class="arrow">→</span>';
+            errorMsg.textContent = '';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.textContent = '';
+            
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            const name = document.getElementById('auth-name').value;
+
+            try {
+                if (isLoginMode) {
+                    await signInWithEmailAndPassword(auth, email, password);
+                } else {
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    await updateProfile(userCredential.user, { displayName: name });
+                }
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error("Ошибка Firebase:", error);
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMsg.textContent = 'Эта почта уже зарегистрирована. Попробуйте войти.';
+                } else if (error.code === 'auth/network-request-failed') {
+                    errorMsg.textContent = 'Ошибка сети! Проверьте VPN, AdBlock или ключи Firebase.';
+                } else {
+                    errorMsg.textContent = 'Ошибка: ' + error.message;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
